@@ -1,0 +1,14 @@
+# dsh-skill-browser bundle patch.
+#
+# This file is the `dsh.bundle.patch` layer of the plugin package. When the
+# plugin is installed through the official CLI —
+#
+#   dsh plugin --profile web add <path-or-github-or-npm-spec>
+#
+# — the command reconciles `dsh.profile.bundles` against the installed package
+# and, seeing this declaration, appends `dsh-skill-browser` to the bundle
+# stack. Profile boot then merges this patch (a single `insert` of the plugin
+# row). No manual profile-file edits are needed.
+- insert:
+    - id: skill-browser
+      name: 'dsh-skill-browser'
